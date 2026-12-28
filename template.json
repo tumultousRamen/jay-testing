@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "graph_id": "ai-teammate",
+  "deploy_variables": {
+    "agent_name": "AGENT_NAME",
+    "tool_kit_id": "TOOL_KIT_ID",
+    "gateway_base_url": "LANGSMITH_GATEWAY_BASE_URL",
+    "model": "MODEL_ID",
+    "agent_icon": "AGENT_ICON"
+  },
+  "tool_kit": {
+    "servers": ["linear", "notion", "slack"],
+    "default_server_candidates": [
+      "gmail",
+      "google_calendar",
+      "google_drive",
+      "google_docs",
+      "google_sheets",
+      "github",
+      "sentry",
+      "atlassian",
+      "grafana_cloud",
+      "posthog",
+      "launchdarkly",
+      "hex",
+      "granola",
+      "wispr_flow",
+      "tavily",
+      "zapier",
+      "context7"
+    ]
+  },
+  "build_variables": ["AGENT_NAME", "AGENT_ICON"]
+}

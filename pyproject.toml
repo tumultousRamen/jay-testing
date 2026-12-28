@@ -1,0 +1,31 @@
+[project]
+name = "ai-teammate"
+version = "0.0.0"
+description = "A Managed Agent that works with your team in Slack."
+requires-python = ">=3.14"
+dependencies = [
+    "managed-deepagents==0.11.7.dev8",
+    "ai-teammate-runtime",
+]
+
+[dependency-groups]
+test = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+]
+
+[tool.uv.sources]
+ai-teammate-runtime = { path = "vendor/ai-teammate-runtime", editable = true }
+
+[tool.ty.src]
+include = ["agent.py", "identity.py", "memory.py", "starter_kit.py", "channels", "standalone", "tools", "tests"]
+
+# The runtime installs as an editable package ty cannot follow; check against its source.
+[tool.ty.environment]
+extra-paths = [".", "vendor/ai-teammate-runtime"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_default_fixture_loop_scope = "function"
