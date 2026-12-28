@@ -25,6 +25,7 @@ from runtime_api.model_errors import set_model_failure_replies
 from standalone.backend import StandaloneBackend
 from standalone.memory_scope import MemoryScopeMiddleware, mounts_memory
 from standalone.model_failure_replies import MODEL_FAILURE_REPLIES
+from workload_identity_checks import workload_identity_tools
 
 configure_trace_policy(MIDDLEWARE_TRACE_POLICY)
 keep_span_bookkeeping_on_the_loop()
@@ -65,6 +66,6 @@ def agent(params: AgentParams) -> DeepAgentDefinition:
         sandbox=_PARTS.sandbox,
         subagents=sync_subagents,
         middleware=[MemoryScopeMiddleware(_BACKEND), *_PARTS.middleware],
-        tools=[*schedule_tools()],
+        tools=[*schedule_tools(), *workload_identity_tools()],
         memory=memory if params.memory else None,
     )
